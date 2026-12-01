@@ -175,6 +175,9 @@ namespace golddiggerui
     json["alphaVantageApiKey"] = includeSecrets ? alphaVantageApiKey : std::string();
     json["alphaVantageApiKeySet"] = !alphaVantageApiKey.empty();
     json["alphaVantageBaseUrl"] = alphaVantageBaseUrl;
+    json["equiblesApiKey"] = includeSecrets ? equiblesApiKey : std::string();
+    json["equiblesApiKeySet"] = !equiblesApiKey.empty();
+    json["equiblesBaseUrl"] = equiblesBaseUrl;
     json["dukascopyCommand"] = dukascopyCommand;
     json["mt5Endpoint"] = mt5Endpoint;
     json["mt5ClientId"] = mt5ClientId;
@@ -201,7 +204,7 @@ namespace golddiggerui
     requireOneOf(dataSource, {"file", "live", "auto"}, "dataSource");
 
     provider = lowerCopy(readString(patch, "provider", provider));
-    requireOneOf(provider, {"dukascopy", "alphavantage", "mt5"}, "provider");
+    requireOneOf(provider, {"dukascopy", "alphavantage", "equibles", "mt5"}, "provider");
 
     executionMode = lowerCopy(readString(patch, "executionMode", executionMode));
     requireOneOf(executionMode, {"manual", "auto"}, "executionMode");
@@ -241,6 +244,12 @@ namespace golddiggerui
       alphaVantageApiKey = apiKey;
 
     alphaVantageBaseUrl = readString(patch, "alphaVantageBaseUrl", alphaVantageBaseUrl);
+
+    const std::string eqApiKey = readString(patch, "equiblesApiKey", equiblesApiKey);
+    if (patch.contains("equiblesApiKey"))
+      equiblesApiKey = eqApiKey;
+
+    equiblesBaseUrl = readString(patch, "equiblesBaseUrl", equiblesBaseUrl);
     dukascopyCommand = readString(patch, "dukascopyCommand", dukascopyCommand);
     mt5Endpoint = readString(patch, "mt5Endpoint", mt5Endpoint);
     mt5ClientId = readString(patch, "mt5ClientId", mt5ClientId);

@@ -28,7 +28,7 @@ namespace golddiggerui
     /// fallback to the files).
     std::string dataSource{"file"};
 
-    /// "dukascopy", "alphavantage" or "mt5".
+    /// "dukascopy", "alphavantage", "equibles" or "mt5".
     std::string provider{"dukascopy"};
 
     /// "manual" or "auto".
@@ -51,6 +51,8 @@ namespace golddiggerui
 
     std::string alphaVantageApiKey;
     std::string alphaVantageBaseUrl{"https://www.alphavantage.co/query"};
+    std::string equiblesApiKey;
+    std::string equiblesBaseUrl{"https://api.equibles.com/v1"};
     std::string dukascopyCommand{"npx dukascopy-node -s"};
 
     std::string mt5Endpoint{"tcp://127.0.0.1:5555"};

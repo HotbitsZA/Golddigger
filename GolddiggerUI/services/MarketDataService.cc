@@ -7,6 +7,7 @@
 
 #include "MarketData/alpha_vantage_fx_provider.h"
 #include "MarketData/dukascopy_cli_provider.h"
+#include "MarketData/equibles_provider.h"
 #include "MarketData/mt5_zeromq_provider.h"
 #include "Utils/utils.h"
 #include "services/HttpJson.h"
@@ -169,6 +170,19 @@ namespace golddiggerui
       config.baseUrl = settings.alphaVantageBaseUrl;
       config.outputSize = "compact";
       return std::make_unique<AlphaVantageFxProvider>(config);
+    }
+
+    if (settings.provider == "equibles")
+    {
+      if (settings.equiblesApiKey.empty())
+        throw std::runtime_error(
+            "Equibles is selected but no API key is configured. Set EQUIBLES_API_KEY "
+            "or store a key in the UI settings.");
+
+      EquiblesProvider::Config config;
+      config.apiKey = settings.equiblesApiKey;
+      config.baseUrl = settings.equiblesBaseUrl;
+      return std::make_unique<EquiblesProvider>(config);
     }
 
     if (settings.provider == "mt5")
