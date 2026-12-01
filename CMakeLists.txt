@@ -141,6 +141,7 @@ if(GOLDDIGGER_BUILD_FULL)
         MarketData/alpha_vantage_fx_provider.cpp
         MarketData/candle_data_provider.cpp
         MarketData/dukascopy_cli_provider.cpp
+        MarketData/equibles_provider.cpp
         MarketData/mt5_zeromq_provider.cpp
     )
 

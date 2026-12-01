@@ -9,6 +9,7 @@ It currently supports:
 - daily patching of rolling Dukascopy candle CSV files
 - live prediction from Dukascopy CLI candle data
 - live prediction from Alpha Vantage `FX_INTRADAY`
+- live prediction from Equibles forex candles
 - live prediction from MetaTrader 5 over ZeroMQ
 - MetaTrader 5 ZeroMQ command exchange for heartbeat, spread, live data, and trade execution
 
@@ -62,6 +63,7 @@ Build/runtime dependencies used by the current codebase:
 - libzmq / ZeroMQ
 - Node.js and `npx` if you want to use the Dukascopy provider
 - an Alpha Vantage API key if you want to use the Alpha Vantage provider
+- an Equibles API key if you want to use the Equibles provider
 - MetaTrader 5 plus an EA speaking the Golddigger ZeroMQ protocol if you want to use the MT5 provider
 
 This project also depends on local code from your HotBits repo:
@@ -279,6 +281,7 @@ Supported providers:
 
 - `dukascopy`
 - `alphavantage`
+- `equibles`
 - `mt5`
 
 General usage:
@@ -289,7 +292,7 @@ General usage:
 
 Useful flags:
 
-- `--provider dukascopy|alphavantage|mt5`
+- `--provider dukascopy|alphavantage|equibles|mt5`
 - `--model PATH`
 - `--instrument SYMBOL`
 - `--timeframe m15|h1|d1`
@@ -304,6 +307,9 @@ Provider-specific flags:
 - Alpha Vantage:
   `--alpha-vantage-api-key KEY`
   `--alpha-vantage-base-url URL`
+- Equibles:
+  `--equibles-api-key KEY`
+  `--equibles-base-url URL`
 - MT5 ZeroMQ:
   `--mt5-endpoint tcp://HOST:PORT`
   `--mt5-client-id ID`
@@ -366,6 +372,38 @@ Current Alpha Vantage limitations:
 - supports `m15` and `h1`
 - `d1` is not supported through the current Alpha Vantage provider
 - volume is not provided by the API, so predictor uses `0.0` for volume on that provider
+
+### Predictor With Equibles
+
+Example:
+
+```bash
+export EQUIBLES_API_KEY=your_api_key
+
+./predictor \
+  --provider equibles \
+  --model Models/gold_digger_m15.dat \
+  --instrument xauusd \
+  --timeframe m15
+```
+
+You can also pass the key explicitly:
+
+```bash
+./predictor \
+  --provider equibles \
+  --equibles-api-key your_api_key \
+  --model Models/gold_digger_m15.dat \
+  --instrument xauusd \
+  --timeframe m15
+```
+
+Current Equibles limitations:
+
+- implemented against the Equibles forex candle endpoints
+- supports `m15`, `h1`, and `d1`
+- the instrument is expected as a 6-character FX pair such as `XAUUSD`
+- volume is the base-currency volume reported by Equibles
 
 ### Predictor With MT5 ZeroMQ
 
@@ -586,6 +624,10 @@ Notes:
 
 - The predictor prints an action signal based on predicted price change vs estimated spread.
 - The project uses the current working directory for relative paths like `Data/...` and `Models/...`.
+
+## Data Sources
+
+[Equibles](https://equibles.com): stock market data API
 
 ## License
 

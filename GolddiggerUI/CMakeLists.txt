@@ -91,6 +91,7 @@ else()
         "${GOLDDIGGER_ROOT}/MarketData/candle_data_provider.cpp"
         "${GOLDDIGGER_ROOT}/MarketData/dukascopy_cli_provider.cpp"
         "${GOLDDIGGER_ROOT}/MarketData/alpha_vantage_fx_provider.cpp"
+        "${GOLDDIGGER_ROOT}/MarketData/equibles_provider.cpp"
         "${GOLDDIGGER_ROOT}/MarketData/mt5_zeromq_provider.cpp"
         "${GOLDDIGGER_ROOT}/MT5/mt5_protocol.cpp"
         "${GOLDDIGGER_ROOT}/MT5/mt5_zeromq_client.cpp"
